@@ -1,6 +1,6 @@
 # my-lara-turbo-stack
 
-Production-style **Turborepo** starter: **Laravel 13** GraphQL API (**rebing/graphql-laravel**) + **Vue 3** SPA (**Vite**, **Vue Router** file-based routes, **Apollo Client**, **Vuetify**, **Tailwind CSS v4**).
+Production-style **Turborepo** starter: **Laravel 13** GraphQL API (**rebing/graphql-laravel**) + **Vue 3** SPA (**Vite**, **Vue Router** file-based routes, **Apollo Client**, **Vuetify**, **Tailwind CSS v4**), with **AI-assisted development** on the API via **[Laravel Boost](https://github.com/laravel/boost)** and **[Model Context Protocol](https://modelcontextprotocol.io/)** (see below).
 
 Use it as a **GitHub template** (like `my-lara-stack`) to spin up new products: copy domain code from your app, add queries/mutations, and ship.
 
@@ -13,6 +13,7 @@ Use it as a **GitHub template** (like `my-lara-stack`) to spin up new products: 
 | **SPA** | `vue-router/auto-routes`, Apollo + `@vue/apollo-composable`, NProgress on requests |
 | **Demos** | `/` → `/demo/a` (stack overview), `/demo/b` loads `demoPage` via GraphQL |
 | **Tests** | PHPUnit feature test for `demoPage`, `.env.testing` for CI-friendly runs |
+| **AI / editors** | Laravel Boost + Laravel MCP (dev), `apps/api/AGENTS.md`, `apps/api/.cursor` rules and MCP config |
 
 ## Prerequisites
 
@@ -54,6 +55,15 @@ pnpm graphql-codegen
 
 Generates typed helpers into `src/generated/graphql.ts` from `src/features/**/graphql.ts` documents.
 
+## AI-assisted development
+
+The API app (`apps/api`) is set up so coding agents and editors can use Laravel-aware tooling:
+
+- **[Laravel Boost](https://github.com/laravel/boost)** — Dev dependency: curated Laravel context, version-aware documentation search, and app-aware tooling. After changing PHP dependencies, run `php artisan boost:update` from `apps/api` to refresh Boost’s guidance data.
+- **Laravel MCP** — Shipped with Boost; exposes MCP tools for compatible clients (e.g. Artisan-aware helpers). See [Model Context Protocol](https://modelcontextprotocol.io/) for background.
+- **`apps/api/AGENTS.md`** — Boost-generated guidelines for assistants; keep expectations aligned when you upgrade major stack versions.
+- **Cursor** — Optional: `apps/api/.cursor/rules` and `apps/api/.cursor/mcp.json` reference Boost’s MCP server (`boost:mcp`); adjust for your editor if needed.
+
 ## Scripts
 
 | Location | Command | Purpose |
@@ -61,6 +71,7 @@ Generates typed helpers into `src/generated/graphql.ts` from `src/features/**/gr
 | Root | `pnpm dev` | Turbo: run dev tasks (see `turbo.json`) |
 | Root | `pnpm build` | Build all apps |
 | `apps/api` | `php artisan test` | PHPUnit (uses `phpunit.xml` + `.env.testing`) |
+| `apps/api` | `php artisan boost:update` | Refresh Laravel Boost after `composer update` in `apps/api` |
 | `apps/frontend` | `pnpm type-check` | `vue-tsc` |
 
 ## Using as a GitHub template
