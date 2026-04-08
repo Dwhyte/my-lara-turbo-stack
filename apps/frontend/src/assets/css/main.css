@@ -1,0 +1,266 @@
+/* Scope class detection to this app’s `src/` + root `index.html` so Tailwind doesn’t scan the whole monorepo (much faster HMR). */
+@import 'tailwindcss/theme.css' layer(tailwind.theme) source('../../');
+@import 'tailwindcss/utilities.css' layer(tailwind.utilities) source('../../');
+@import 'tw-animate-css';
+
+@config '../../../tailwind.config.ts';
+
+@source '../../../index.html';
+
+@custom-variant light (&:where(.v-theme--light, .v-theme--light *));
+@custom-variant dark (&:where(.v-theme--dark, .v-theme--dark *));
+
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+
+  --color-background: rgb(var(--v-theme-background));
+  --color-primary: rgb(var(--v-theme-primary));
+  --color-secondary: rgb(var(--v-theme-secondary));
+  --color-accent: rgb(var(--v-theme-accent));
+  --color-surface: rgb(var(--v-theme-surface));
+  --color-error: rgb(var(--v-theme-error));
+
+  --color-brand-primary: #667eea;
+  --color-brand-secondary: #764ba2;
+  --color-brand-gradient: linear-gradient(to right, var(--color-brand-primary), var(--color-brand-secondary));
+
+  --breakpoint-*: initial;
+  --breakpoint-xs: 0px;
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 840px;
+  --breakpoint-lg: 1145px;
+  --breakpoint-xl: 1545px;
+  --breakpoint-xxl: 2138px;
+
+  /* App shell geometry (aligned with Documentation/brainer-pro-v2.html; colors stay on Vuetify theme) */
+  --radius-sm: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 24px;
+}
+
+@utility rounded-0 {
+  border-radius: 0;
+}
+@utility rounded-pill {
+  border-radius: 9999px;
+}
+@utility rounded-shaped {
+  border-radius: 24px 0;
+}
+
+:root {
+  /** Primary UI sans (legacy var name retained for Vuetify / call sites) */
+  --font-poppins: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-dm-sans: var(--font-poppins);
+  --font-lora: 'Lora', Georgia, 'Times New Roman', serif;
+  /** Legacy names — map to v2 stacks so existing `var(--font-inter)` call sites stay valid */
+  --font-inter: var(--font-poppins);
+
+  /**
+   * App shell — Documentation/brainer-pro-v2.html structure + Brainer purple palette (#667eea / #764ba2).
+   * Aligned with OnboardingLayout (gray-50 / cool neutrals) for a cohesive “onboarding” feel.
+   */
+  --app-shell-bg: #f9fafb;
+  --app-shell-surface: #ffffff;
+  --app-shell-surface-2: #f3f4f6;
+  --app-shell-border: #e5e7eb;
+  --app-shell-border-strong: #d1d5db;
+  --app-shell-text: #111827;
+  --app-shell-text-muted: #6b7280;
+  --app-shell-text-dim: #9ca3af;
+  --app-shell-primary: #667eea;
+  --app-shell-primary-deep: #764ba2;
+  --app-shell-primary-soft: rgb(102 126 234 / 0.12);
+  --app-shell-primary-soft-strong: rgb(102 126 234 / 0.18);
+  --app-shell-primary-border: rgb(102 126 234 / 0.35);
+  --app-shell-success: #10b981;
+  --app-shell-success-soft: rgb(16 185 129 / 0.12);
+
+  --app-shell-font-ui: 13px;
+  --app-shell-font-ui-sm: 12.5px;
+  --app-shell-font-ui-xs: 11px;
+  --app-shell-font-label: 10px;
+  --app-shell-leading: 1.55;
+  --app-shell-radius: 12px;
+  --app-shell-radius-sm: 8px;
+  --app-shell-radius-nav: 9999px;
+  --app-shell-topbar-h: 54px;
+  --app-shell-sidebar-w: 210px;
+  --app-shell-sidebar-pad-x: 10px;
+  --app-shell-sidebar-pad-y: 16px;
+  --app-shell-nav-item-py: 7px;
+  --app-shell-nav-item-px: 10px;
+  --app-shell-main-pad-x: 32px;
+  --app-shell-main-pad-y: 28px;
+  --app-shell-logo-mark-r: 7px;
+
+  --app-text-body: 13px;
+  --app-text-label: 12px;
+  --app-line-height: 1.55;
+  --app-radius: var(--app-shell-radius);
+  --app-radius-sm: var(--app-shell-radius-sm);
+  --onboarding-text-body: 15px;
+}
+
+/* Restore pointer cursor on interactive elements (Tailwind v4 Preflight removed it from buttons) */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .text-brand-gradient {
+    background-image: var(--color-brand-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-brand-gradient {
+    background:
+      linear-gradient(white, white) padding-box,
+      linear-gradient(to right, var(--color-brand-primary), var(--color-brand-secondary)) border-box;
+    border: 2px solid transparent;
+  }
+
+  .animate-bounce-slow {
+    animation: bounce 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* App shell utilities — pair with DefaultLayout.vue */
+  .app-shell-page-bg {
+    background-color: var(--app-shell-bg);
+  }
+
+  .app-shell-topbar {
+    height: var(--app-shell-topbar-h);
+    min-height: var(--app-shell-topbar-h);
+    background-color: var(--app-shell-surface);
+    border-bottom: 1px solid var(--app-shell-border);
+    font-size: var(--app-shell-font-ui);
+  }
+
+  .app-shell-sidebar {
+    width: var(--app-shell-sidebar-w) !important;
+    min-width: var(--app-shell-sidebar-w);
+    background-color: var(--app-shell-surface) !important;
+    border-right: 1px solid var(--app-shell-border) !important;
+    padding: var(--app-shell-sidebar-pad-y) var(--app-shell-sidebar-pad-x);
+    font-size: var(--app-shell-font-ui);
+  }
+
+  .app-shell-main {
+    background-color: var(--app-shell-bg);
+    padding: var(--app-shell-main-pad-y) var(--app-shell-main-pad-x);
+  }
+
+  .app-shell-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: var(--app-shell-nav-item-py) var(--app-shell-nav-item-px);
+    /* border-radius: var(--app-shell-radius-nav); */
+    color: var(--app-shell-text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: var(--app-shell-leading);
+    transition:
+      background-color 0.1s ease,
+      color 0.1s ease;
+  }
+
+  .app-shell-nav-link:hover {
+    background-color: var(--app-shell-surface-2);
+    color: var(--app-shell-text);
+  }
+
+  .app-shell-nav-link--active {
+    background-color: var(--app-shell-primary-soft);
+    color: var(--app-shell-primary);
+    font-weight: 600;
+  }
+
+  .app-shell-group-label {
+    font-size: var(--app-shell-font-label);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--app-shell-text-dim);
+    padding: 0 var(--app-shell-nav-item-px) 6px;
+  }
+
+  .app-shell-topnav-link {
+    padding: 6px 14px;
+    border-radius: var(--app-shell-radius-nav);
+    font-size: var(--app-shell-font-ui);
+    color: var(--app-shell-text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    transition:
+      background-color 0.12s ease,
+      color 0.12s ease;
+  }
+
+  .app-shell-topnav-link:hover {
+    background-color: var(--app-shell-surface-2);
+    color: var(--app-shell-text);
+  }
+
+  .app-shell-topnav-link--active {
+    background-color: var(--app-shell-primary-soft);
+    color: var(--app-shell-primary);
+    font-weight: 600;
+  }
+
+  /** Logo mark “B” — matches brainer-pro-v2.html (serif in the mark only) */
+  .app-shell-logo-mark {
+    font-family: var(--font-lora), Georgia, serif;
+  }
+
+  /** Main content: sans page titles like onboarding (global h1 uses Lora) */
+  .app-shell-main :where(h1) {
+    font-family: var(--font-dm-sans), sans-serif;
+  }
+}
+
+body {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: var(--app-text-body);
+  line-height: var(--app-line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography — brainer-pro-v2: Lora for headings / display; UI sans is Poppins via body + Vuetify */
+h1 {
+  @apply font-semibold my-0;
+  /* font-family: var(--font-lora), serif; */
+}
+
+h2 {
+  @apply font-semibold my-0;
+  /* font-family: var(--font-lora), serif; */
+}
+
+h3 {
+  @apply font-semibold my-0;
+  /* font-family: var(--font-lora), serif; */
+}
+
+h4 {
+  @apply font-semibold my-0;
+  /* font-family: var(--font-lora), serif; */
+}
+
+/* p {
+  @apply text-xs;
+  line-height: 1.5;
+} */

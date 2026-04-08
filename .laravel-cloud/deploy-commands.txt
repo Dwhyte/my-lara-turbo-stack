@@ -1,0 +1,9 @@
+# Laravel Cloud Deploy Commands
+# Paste these into: Settings > Deployments > Deploy commands
+# Order matters: sync-existing must run before migrate
+
+php artisan migrate:sync-existing
+php artisan migrate --force
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache

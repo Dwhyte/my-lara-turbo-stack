@@ -1,0 +1,36 @@
+{
+  "name": "my-lara-turbo-stack",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "preview": "turbo run preview",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "setup": "sh setup.sh",
+    "setup:https": "pnpm --filter @my-lara-turbo-stack/frontend setup:https",
+    "setup:reverb": "cd apps/api && ./scripts/setup-reverb-certs.sh",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
+    "turbo": "^2.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.0",
+  "lint-staged": {
+    "apps/api/**/*.php": [
+      "php apps/api/vendor/bin/pint"
+    ]
+  }
+}

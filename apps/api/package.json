@@ -1,0 +1,7 @@
+{
+    "name": "api",
+    "private": true,
+    "scripts": {
+        "dev": "php artisan queue:listen --timeout=360 & php artisan reverb:start"
+    }
+}

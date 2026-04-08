@@ -1,0 +1,26 @@
+# Deploy Laravel API to Laravel Cloud only when API files change.
+#
+# Setup required:
+# 1. In Laravel Cloud: Settings > Deployments > Disable "Push to deploy", enable "Deploy hook"
+# 2. In GitHub: Settings > Secrets and variables > Actions > Add secret LARAVEL_CLOUD_DEPLOY_HOOK
+#    (paste the deploy hook URL from Laravel Cloud)
+
+name: Deploy to Laravel Cloud
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/api/**'
+      - '.laravel-cloud/**'
+      - 'composer.json'
+      - 'composer.lock'
+
+jobs:
+  deploy:
+    name: Deploy API to Laravel Cloud
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to Laravel Cloud
+        run: |
+          curl -sf -X POST "${{ secrets.LARAVEL_CLOUD_DEPLOY_HOOK }}?commit_hash=${{ github.sha }}"

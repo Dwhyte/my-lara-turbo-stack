@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build outputs
+dist/
+build/
+public/build/
+.output/
+.nuxt/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Testing
+coverage/
+.nyc_output/
+
+# Turbo
+.turbo/
+
+# HTTPS Certificates
+apps/frontend/certs/
+
+# Laravel specific
+apps/api/storage/*.key
+apps/api/storage/logs/
+apps/api/bootstrap/cache/
+apps/api/.phpunit.result.cache
+apps/api/Homestead.json
+apps/api/Homestead.yaml
+
+# Composer
+composer.phar
+
+# PHP
+*.cache
+.php_cs.cache
+.phpunit.result.cache
+
+bootstrap/cache/*
+
+# HTTPS Certificates
+apps/frontend/certs/
+apps/api/certs/
+
+# pnpm store (content-addressable cache)
+.pnpm-store/
+pnpm-store/

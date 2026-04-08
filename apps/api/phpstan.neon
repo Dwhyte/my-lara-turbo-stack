@@ -1,0 +1,20 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app/
+
+    # Level 5 is a good balance for most projects
+    # Levels: 0 (loose) to 9 (strict)
+    level: 5
+
+    ignoreErrors:
+        # Add patterns here to ignore specific errors if needed
+        # - '#Call to an undefined method [a-zA-Z0-9\\_]+::factory\(\)#'
+
+    # excludePaths:
+    #     - path/to/excluded/file.php
+
+    # Treat phpdoc types as certain
+    treatPhpDocTypesAsCertain: false
